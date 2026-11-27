@@ -314,6 +314,7 @@ export type TableDefinition = EditableDbDefinition & {
         orderBy?:string[]
         viewBody?:string
         insertIfNotUpdate?:boolean
+        errorIfNotExistsAtImport?:boolean
         policies?:{
             all   ?:{name?:string, using?:string, check?:string}
             select?:{name?:string, using?:string}

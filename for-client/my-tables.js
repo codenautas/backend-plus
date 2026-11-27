@@ -92,6 +92,7 @@ myOwn.i18n.messages.en=changing(myOwn.i18n.messages.en, {
     xRowsUpdated: "{$x} rows updated.",
     oneRowSkipped: "one skipped row",
     xRowsSkipped: "{$x} skipped row",
+    rowsNotExists: "{$x} rows of the file do not exist in the table and were not added",
     optionsForThisTable: "options for this table",
     orientationToggle: "toggle orientation (vertical vs horizontal)",
     prepare: "prepare",
@@ -168,6 +169,7 @@ myOwn.i18n.messages.es=changing(myOwn.i18n.messages.es, {
     xRowsUpdated: "{$x} registros modificados.",
     oneRowSkipped: "un registro salteado",
     xRowsSkipped: "{$x} registros salteados",
+    rowsNotExists: "{$x} registros del archivo no existen en la tabla y no se agregaron",
     optionsForThisTable: "opciones para esta tabla",
     orientationToggle: "cambiar la orientación de la tabla (por fila o por columna)",
     prepare: "preparar",
@@ -1482,6 +1484,13 @@ myOwn.TableGrid.prototype.prepareMenu = function prepareMenu(button){
                             messages.push(my.messages.oneRowSkipped);
                         }else if(result.uploaded.skipped>1){
                             messages.push(my.messages.xRowsSkipped.replace('{$x}',result.uploaded.skipped));
+                        }
+                        var notExists = result.uploaded.notExists || [];
+                        if(notExists.length){
+                            messages.push(my.messages.rowsNotExists.replace('{$x}',notExists.length)+": "+
+                                notExists.slice(0,10).map(function(pk){ return JSON.stringify(pk); }).join(', ')+
+                                (notExists.length>10?', ...':'')
+                            );
                         }
                         if(result.uploaded.deleted==1){
                             messages.push(my.messages.oneRowDeleted);

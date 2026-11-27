@@ -71,7 +71,8 @@ sql                | usage
 -------------------|----------------
 postCreateSqls     | (see Spanish)
 isTable            | (see Spanish)
-insertIfNotUpdate  | for excel import you can *disable insertion of new rows present in excel* (pk not in DB) by setting in false this property
+insertIfNotUpdate  | for excel import you can *disable insertion of new rows present in excel* (pk not in DB) by setting in false this property; those rows are ignored and the result warns which ones do not exist
+errorIfNotExistsAtImport | set to true to make the import fail when a row of the file has a pk not in DB (it is not inserted and everything is rolled back)
 exportLabelsRow    | set to true for the exported excel to include a row with the field labels (with the `#bp-labels` tag in A1, which the importer recognizes; empty cells are still imported as null)
 
 
