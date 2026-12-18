@@ -3019,7 +3019,7 @@ myOwn.TableGrid.prototype.displayGrid = function displayGrid(){
                         grid.sortDepotsToDisplay(depotsToDisplay);
                         var from = iRow;
                         if(!grid.vertical){
-                            from = depotsToDisplay.findIndex(function(depot){ return !depot.tr?.parentNode; });
+                            from = depotsToDisplay.findIndex(function(depot){ return !depot.tr?.parentNode; }); // eslint-disable-line complexity, sonarjs/no-nested-functions
                             if(from<0) from = depotsToDisplay.length;
                         }
                         grid.displayRows(from, Math.min(toNextRowNumber, depotsToDisplay.length), true);

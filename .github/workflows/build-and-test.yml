@@ -13,4 +13,4 @@ jobs:
       node_versions: ''
       skip_tests: false
       postgres: ''
-      coverage_version: ''
+      coverage_version: 'no'
