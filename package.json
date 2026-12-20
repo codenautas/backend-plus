@@ -37,7 +37,6 @@
     "uuid": ">=14.0.0"
   },
   "dependencies": {
-    "@upgraded/locate-path": "^6.0.0-alfa.1",
     "ajax-best-promise": "^0.4.8",
     "best-globals": "^2.2.3",
     "big.js": "^7.0.1",
@@ -56,6 +55,7 @@
     "json4all": "^1.4.8",
     "lazy-some": "^0.1.0",
     "like-ar": "^0.5.7",
+    "locate-path": "^8.0.0",
     "login-plus": "^1.10.2",
     "memorystore": "^1.6.9",
     "mini-tools": "^1.13.16",
