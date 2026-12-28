@@ -1,7 +1,5 @@
 "use strict";
-/* eslint-disable unicorn/no-this-assignment -- assigning this to a variable (be, grid, my...) is intentional */
 
-// require('lazy-some').bindToPrototypeIn(Array);
 var changing = require('best-globals').changing;
 myOwn.wScreens={}
 
