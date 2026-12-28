@@ -224,13 +224,13 @@ myOwn.wScreens.path = function(addrParams){
 }
 
 myOwn.preDisplayPage = function preDisplayPage(addrParams, wScreen, w){
-    var my = this;
+    var my = this; // eslint-disable-line unicorn/no-this-assignment
     var pageTitle = wScreen.pageTitle || addrParams.pageTitle || addrParams.title || addrParams.name || my.config.config.title;
     document.title = pageTitle;
     main_layout.setAttribute('my_w',w);
 }
 
-myOwn.showPage = function showPage(pageDef){ // eslint-disable-line max-statements, sonarjs/cognitive-complexity
+myOwn.showPage = function showPage(pageDef){ // eslint-disable-line complexity, max-statements, sonarjs/cognitive-complexity
     my.prepareFloating3dots();
     var newHash;
     if(!location.hash){
@@ -327,7 +327,7 @@ myOwn.gotoAddrParams = function gotoAddrParams(addrParams, pushing){
 }
 
 myOwn.createForkeableButton = function createForkeableButton(menu, opts){
-    var my = this;
+    var my = this; // eslint-disable-line unicorn/no-this-assignment
     if(typeof opts==="string" || opts==null){
         opts = {label:opts};
     }
@@ -382,7 +382,7 @@ myOwn.light = function light(name, onclick, opts){
 }
 
 myOwn.displayMenu = function displayMenu(layout, menu, addrParams, parents){
-    var my = this;
+    var my = this; // eslint-disable-line unicorn/no-this-assignment
     var selectedItem = null;
     var elements=[];
     var depth = parents.length;
@@ -472,7 +472,7 @@ myOwn.displayMainMenu = function(addrParams){
         clearInterval(window.currentAutofrefresh);
         window.currentAutofrefresh=null;
     }
-    var my = this;
+    var my = this; // eslint-disable-line unicorn/no-this-assignment
     var totalLayout=document.getElementById('total-layout');
     totalLayout.innerHTML='';
     var menu = my.displayMenu(totalLayout,my.config.menu,addrParams,[]);
@@ -516,7 +516,7 @@ myOwn.rightMenu = function rightMenu(){
 };
 
 myOwn.informDetectedStatus = function informDetectedStatus(statusCode, logged) {
-    var my=this;
+    var my=this; // eslint-disable-line unicorn/no-this-assignment
     if(my.debuggingStatus){ my.debuggingStatus(statusCode); }
     var status = my["connection-status"][statusCode];
     if(status.id){
