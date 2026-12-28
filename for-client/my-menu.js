@@ -410,20 +410,22 @@ myOwn.displayMenu = function displayMenu(layout, menu, addrParams, parents){
         return button;
     }))
     if(depth===0){
-        elements.push(html.img({src: skinUrl+"img/three-dot-menu.png",id: "right-menu-icon"}));
-        elements.push(html.span({id: "active-user"}, my.config.username||"user")); // eslint-disable-line unicorn/prefer-single-call
+        // lo de la derecha (flotante) va al principio: así queda en la primera fila aunque las opciones ocupen varias
+        var elementosDerecha=[];
+        elementosDerecha.push(html.img({src: skinUrl+"img/three-dot-menu.png",id: "right-menu-icon"}));
+        elementosDerecha.push(html.span({id: "active-user"}, my.config.username||"user")); // eslint-disable-line unicorn/prefer-single-call
         var loginElement=html.a({id: "not-logged", href:'login'}, my.messages.signIn).create();
         loginElement.onclick=function(){
             this.href='login'+window.location.hash;
         };
-        elements.push(loginElement);
+        elementosDerecha.push(loginElement);
         var status=html.span({id: "mini-console"}).create();
         status.addEventListener('click',function(){
             var mensajeDiv=document.createElement('div');
             mensajeDiv.innerHTML=status.innerHTML;
             alertPromise(mensajeDiv,{underElement:status, withCloseButton:true, mainAttrs:{style:'white-space:pre'}});
         });
-        elements.push(html.span({class:'right-lights'},[
+        elementosDerecha.push(html.span({class:'right-lights'},[
             my.light('server', function(){
                 alertPromise(
                     my.messages.speed1.replace('$1',this.result.speed),
@@ -437,6 +439,7 @@ myOwn.displayMenu = function displayMenu(layout, menu, addrParams, parents){
                 );
             }),
         ]));
+        elements = elementosDerecha.concat(elements);
         elements.push(status); // eslint-disable-line unicorn/prefer-single-call
     }
     var spanElements=html.span(elements).create();
