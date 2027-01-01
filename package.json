@@ -34,15 +34,15 @@
       "unzipper": "^0.12.5"
     },
     "mocha": {
-      "glob": "^14.0.9",
+      "glob": "^15.0.21",
       "minimatch": "^11.0.27"
     },
     "test-exclude": {
-      "glob": "^14.0.9",
+      "glob": "^15.0.21",
       "minimatch": "^11.0.27"
     },
     "stylus": {
-      "glob": "^14.0.9"
+      "glob": "^15.0.21"
     }
   },
   "dependencies": {
@@ -60,7 +60,7 @@
     "fflate": "^0.8.4",
     "fs-extra": "^11.4.1",
     "js-to-html": "^1.5.4",
-    "js-yaml": "^5.6.1",
+    "js-yaml": "^5.7.0",
     "json4all": "^1.4.9",
     "like-ar": "^0.5.9",
     "locate-path": "^8.0.0",
@@ -78,7 +78,7 @@
     "serve-content": "^1.1.4",
     "session-file-store": "^1.5.0",
     "simple-git": "^4.3.0",
-    "sql-tools": "^0.3.3",
+    "sql-tools": "^0.3.4",
     "stack-trace": "^1.0.0",
     "tab-plus": "^0.2.1",
     "type-store": "^0.7.1",
@@ -101,7 +101,7 @@
     "@types/session-file-store": "^1.2.6",
     "@types/stack-trace": "^0.0.33",
     "@types/websql": "~0.0.30",
-    "backend-skins": "^0.1.43",
+    "backend-skins": "^0.1.45",
     "discrepances": "^0.3.3",
     "esprima": "^4.0.1",
     "expect.js": "^0.3.1",
@@ -115,7 +115,7 @@
     "types.d.ts": "^0.7.3",
     "typescript": "^5.9.3",
     "why-is-node-running": "^3.2.3",
-    "typescript-eslint": "^8.77.0",
+    "typescript-eslint": "^8.79.0",
     "eslint-plugin-sonarjs": "^4.2.3",
     "eslint-plugin-unicorn": "^81.0.2"
   },
