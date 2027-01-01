@@ -771,7 +771,7 @@ myOwn.captureKeys = function captureKeys() {
         document.mayBeRepetibleButton = null;
         previousKey=evento.which;
     });
-    document.addEventListener('keypress', function(evento){ // eslint-disable-line max-statements, sonarjs/cognitive-complexity
+    document.addEventListener('keypress', function(evento){ // eslint-disable-line max-statements, sonarjs/cognitive-complexity, complexity
         if(my.config.useragent.isiPad && evento.which==231){ // F4
             var info=tableInfo(this.activeElement);
             if(info.table){

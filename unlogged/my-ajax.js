@@ -225,7 +225,7 @@ myAjax.ajaxPromise = function ajaxPromise(procedureDef,data,opts){
         // var progressIndicator;
         // var divBarProgressLabel = {};
         var onClose=function(){}
-        var defaultInformProgress = function defaultInformProgress(progressInfo){ // eslint-disable-line max-statements, sonarjs/cognitive-complexity
+        var defaultInformProgress = function defaultInformProgress(progressInfo){ // eslint-disable-line max-statements, sonarjs/cognitive-complexity, complexity
             if(progressInfo.message || progressInfo.end || progressInfo.start || progressInfo.loaded){
                 // progressInfo.idGroup
                 if(!divProgress){
@@ -571,7 +571,7 @@ cases.forEach(([expected, param]) => console.log(param, containsObjectsWithTheSa
  * @param {any} o
  * @param {(div:HTMLElement, o:any, a:string)=>{title:HTMLElement|null, data:HTMLElement, skip:boolean|null}=(div,o,a)} ubicaciones
  */
-function agregar_json(div, o, ubicaciones=agregar_json_default_ubicaciones){ // eslint-disable-line sonarjs/cognitive-complexity
+function agregar_json(div, o, ubicaciones=agregar_json_default_ubicaciones){ // eslint-disable-line sonarjs/cognitive-complexity, complexity
     if(o == null){
         return ;
     }

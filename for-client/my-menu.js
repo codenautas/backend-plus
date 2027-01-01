@@ -381,7 +381,7 @@ myOwn.light = function light(name, onclick, opts){
     return img;
 }
 
-myOwn.displayMenu = function displayMenu(layout, menu, addrParams, parents){
+myOwn.displayMenu = function displayMenu(layout, menu, addrParams, parents){ // eslint-disable-line max-statements
     var my = this; // eslint-disable-line unicorn/no-this-assignment
     var selectedItem = null;
     var elements=[];

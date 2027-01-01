@@ -632,7 +632,7 @@ myOwn.tableGrid = function tableGrid(tableName, mainElement, opts){
                 };
                 var tick = Math.random();
                 var thereIsANewRecord = grid.depots.filter(depot => depot.status == 'new').length;
-                rows.forEach(function(row){ // eslint-disable-line max-statements, sonarjs/cognitive-complexity
+                rows.forEach(function(row){ // eslint-disable-line max-statements, sonarjs/cognitive-complexity, complexity
                     if (my.skipTimeStamp(row, timeStamp)) return;
                     var primaryKeyValuesForRow = getPrimaryKeyValues(primaryKey, row);
                     var depot = grid.depots.find(function(depot){ // eslint-disable-line sonarjs/no-nested-functions
@@ -1061,7 +1061,7 @@ myOwn.DataColumnGrid.prototype.thAgg = function thAgg(){
     return th;
 };
 
-myOwn.DataColumnGrid.prototype.td = function td(depot, iColumn, tr, saveRow){ // eslint-disable-line max-statements
+myOwn.DataColumnGrid.prototype.td = function td(depot, iColumn, tr, saveRow){ // eslint-disable-line max-statements, complexity
     var grid = this.grid;
     var fieldDef = this.fieldDef;
     var forInsert = false; // TODO: Verificar que esto está en desuso
@@ -2360,7 +2360,7 @@ myOwn.TableGrid.prototype.prepareGrid = function prepareGrid(){ // eslint-disabl
     createInfoColumnStructure(grid.dom.footInfo);
     grid.actualName = (grid.def.gridAlias || grid.def.name) + (grid.connector.fixedFields.length ? '-' + JSON4all.toUrl(grid.connector.fixedFields.map(function(pair){ return pair.value; })) : '')
     var captionTitle = grid.def.title;
-    grid.connector.fixedFields.forEach(function(pair){
+    grid.connector.fixedFields.forEach(function(pair){ // eslint-disable-line complexity
         var fixedFieldDef = grid.def.field[pair.fieldName] ?? (grid.def.functionDef?.parameters ?? []).find(function(parameter){ return parameter.name == pair.fieldName; });
         if(fixedFieldDef == null){
             throw new Error('the grid '+grid.def.name+' is filtered by '+pair.fieldName+' that is not a field nor a parameter of the table');
@@ -2711,7 +2711,7 @@ myOwn.TableGrid.prototype.displayGrid = function displayGrid(){
             tdActions.style.backgroundRepeat='no-repeat'
         }
     }
-    grid.depotRefresh = function depotRefresh(depot,result,opts){ // eslint-disable-line max-statements, sonarjs/cognitive-complexity
+    grid.depotRefresh = function depotRefresh(depot,result,opts){ // eslint-disable-line max-statements, sonarjs/cognitive-complexity, complexity
         // ¡ATENCIÓN!: esta función no debe despleegar, llama a updateRowData, ahí se despliega
         opts=opts||{};
         upadteNumberOfRows(depot,grid);

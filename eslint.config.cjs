@@ -77,7 +77,7 @@ module.exports = [
             // Best Practices
             "accessor-pairs": 2,
             "block-scoped-var": 0,
-            "complexity": [1, 16],
+            "complexity": [2, 16],
             "consistent-return": 0,
             "curly": 0,
             "default-case": 0,
